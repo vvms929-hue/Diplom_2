@@ -12,3 +12,10 @@ def generate_user():
         "password": random_string(12),
         "name": f"User {random_string(5)}",
     }
+
+
+def generate_user_without_field(field):
+    # данные пользователя без одного обязательного поля
+    payload = generate_user()
+    del payload[field]
+    return payload

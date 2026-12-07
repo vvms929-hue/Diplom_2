@@ -3,6 +3,7 @@ import pytest
 
 from api.user_api import UserApi
 from data import Messages
+from helpers import generate_user_without_field
 
 
 @allure.feature("Создание пользователя")
@@ -28,8 +29,8 @@ class TestCreateUser:
 
     @allure.title("Нельзя создать пользователя без поля {missing_field}")
     @pytest.mark.parametrize("missing_field", ["email", "password", "name"])
-    def test_create_user_without_required_field(self, new_user, missing_field):
-        payload = {key: value for key, value in new_user.items() if key != missing_field}
+    def test_create_user_without_required_field(self, missing_field):
+        payload = generate_user_without_field(missing_field)
 
         response = UserApi.register(payload)
 

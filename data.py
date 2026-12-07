@@ -19,3 +19,7 @@ class Messages:
 
 
 INVALID_INGREDIENT_HASH = "invalid-ingredient-hash"
+
+# заведомо неверные данные для входа
+WRONG_EMAIL = "wrong_email_stellar@yandex.ru"
+WRONG_PASSWORD = "wrong_password_123"

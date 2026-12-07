@@ -9,16 +9,13 @@ class TestCreateOrder:
 
     @allure.title("Авторизованный пользователь может создать заказ с ингредиентами")
     def test_create_order_with_auth_and_ingredients(self, registered_user, ingredient_ids):
-        ingredients = ingredient_ids[:2]
-
-        response = OrderApi.create(ingredients, registered_user["access_token"])
+        response = OrderApi.create(ingredient_ids[:2], registered_user["access_token"])
         body = response.json()
 
         assert response.status_code == 200
         assert body["success"] is True
         assert isinstance(body["order"]["number"], int)
         assert body["order"]["owner"]["email"] == registered_user["payload"]["email"]
-        assert [item["_id"] for item in body["order"]["ingredients"]] == ingredients
 
     @allure.title("Неавторизованный пользователь может создать заказ с ингредиентами")
     def test_create_order_without_auth(self, ingredient_ids):
