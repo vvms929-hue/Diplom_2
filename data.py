@@ -16,6 +16,7 @@ class Messages:
     REQUIRED_FIELDS = "Email, password and name are required fields"
     INCORRECT_CREDENTIALS = "email or password are incorrect"
     NO_INGREDIENTS = "Ingredient ids must be provided"
+    SERVER_ERROR = "Internal Server Error"
 
 
 INVALID_INGREDIENT_HASH = "invalid-ingredient-hash"
